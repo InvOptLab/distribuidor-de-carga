@@ -18,6 +18,7 @@ import {
   AccountBalance as AccountBalanceIcon,
   Assignment as AssignmentIcon,
   AccessTime as AccessTimeIcon,
+  Grade as GradeIcon,
 } from "@mui/icons-material";
 import type {
   Docente,
@@ -262,6 +263,28 @@ const HoveredDocente = forwardRef<HTMLDivElement, HoveredDocenteProps>(
                   sx={{ fontWeight: 500, width: "fit-content" }}
                 />
               </Box>
+            </>
+          )}
+
+          {/* Nota do docente */}
+          {docente.nota !== undefined && docente.nota !== null && (
+            <>
+              <Divider />
+              <Stack direction="row" spacing={1} alignItems="center">
+                <GradeIcon fontSize="small" color="action" />
+                <Box>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ fontWeight: 600, textTransform: "uppercase" }}
+                  >
+                    {t("grade")}
+                  </Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {docente.nota}
+                  </Typography>
+                </Box>
+              </Stack>
             </>
           )}
 

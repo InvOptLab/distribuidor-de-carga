@@ -697,6 +697,7 @@
           "balance": "Balance",
           "assignedTeachingWorkload": "Assigned Teaching Workload",
           "groupingType": "Grouping Type",
+          "grade": "Grade",
           "classesWithForm": "Classes with Form",
           "active": "Active",
           "inactive": "Inactive",

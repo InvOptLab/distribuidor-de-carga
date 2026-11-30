@@ -66,6 +66,7 @@ export const processDocentes = (
           ativo: boolean;
           comentario?: string;
           agrupar?: string;
+          nota?: number;
         }[]
       | string[];
   },
@@ -85,6 +86,7 @@ export const processDocentes = (
     ativo: boolean;
     comentario?: string;
     agrupar?: string;
+    nota?: number;
   }): Docente => ({
     nome: docente.nome,
     ativo: docente.ativo,
@@ -93,6 +95,7 @@ export const processDocentes = (
     saldo: saldos ? saldos[docente.nome] : undefined,
     agrupar: docente.agrupar,
     comentario: docente.comentario,
+    ...(typeof docente.nota === "number" ? { nota: docente.nota } : {}),
   });
 
   if (Array.isArray(docentes)) {

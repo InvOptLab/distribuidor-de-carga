@@ -701,6 +701,7 @@
           "balance": "Saldo",
           "assignedTeachingWorkload": "Carga Didática Atribuída",
           "groupingType": "Tipo de Agrupamento",
+          "grade": "Nota",
           "classesWithForm": "Turmas com Formulário",
           "active": "Ativa",
           "inactive": "Inativa",

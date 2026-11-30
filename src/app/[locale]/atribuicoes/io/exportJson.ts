@@ -98,6 +98,7 @@ export function buildExportPayload(
       ativo: docente.ativo,
       comentario: docente?.comentario,
       agrupar: docente?.agrupar,
+      ...(docente?.nota !== undefined ? { nota: docente.nota } : {}),
     });
     saldosDTO[docente.nome] = docente.saldo;
     const docenteFormularios = {};

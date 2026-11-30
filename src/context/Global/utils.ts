@@ -13,6 +13,7 @@ export interface Docente {
   // Pensar se faz sentido colocar um Set com as Disciplinas que o docente foi alocado
   comentario?: string;
   agrupar?: string; //"Indiferente" | "Agrupar" | "Espalhar" | "";
+  nota?: number; // Nota numérica do docente (opcional)
 }
 
 export interface DisciplinaETL {
