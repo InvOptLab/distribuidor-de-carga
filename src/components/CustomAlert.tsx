@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import Alert from "@mui/material/Alert";
 import IconButton from "@mui/material/IconButton";
 import Collapse from "@mui/material/Collapse";
+import { Button } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 
 export interface IAlertProps {
@@ -13,6 +14,8 @@ export interface IAlertProps {
   message: string;
   handleClose?: () => void;
   closeTime: number;
+  /** Ação opcional (ex.: "Desfazer"); fecha o alerta ao ser clicada. */
+  action?: { label: string; onClick: () => void };
 }
 
 export default function CustomAlert(props: IAlertProps) {
@@ -51,6 +54,20 @@ export default function CustomAlert(props: IAlertProps) {
           // sx={{ color: "text.primary" }}
           variant="filled"
           action={
+            <>
+            {props.action && (
+              <Button
+                color="inherit"
+                size="small"
+                sx={{ fontWeight: 700 }}
+                onClick={() => {
+                  props.action?.onClick();
+                  setOpen(false);
+                }}
+              >
+                {props.action.label}
+              </Button>
+            )}
             <IconButton
               aria-label="close"
               color="inherit"
@@ -59,6 +76,7 @@ export default function CustomAlert(props: IAlertProps) {
             >
               <CloseIcon fontSize="inherit" />
             </IconButton>
+            </>
           }
         >
           {props.message}
