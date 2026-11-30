@@ -8,8 +8,17 @@ export interface Alerta {
   type: "success" | "info" | "warning" | "error";
   message: string;
   closeTime?: number;
+  /** Ação opcional exibida no alerta (ex.: "Desfazer"). */
+  action?: AlertaAction;
   //handleClose?: () => void;
 }
+
+export interface AlertaAction {
+  label: string;
+  onClick: () => void;
+}
+
+let ultimoId = 0;
 
 interface AlertasInterface {
   alertas: Map<number, Alerta>;
@@ -52,6 +61,7 @@ export function AlertsWrapper({ children }: { children: React.ReactNode }) {
           message={alerta.message}
           id={key}
           closeTime={alerta.closeTime ? alerta.closeTime : 3}
+          action={alerta.action}
           handleClose={() => removeAlert(key)} // Remove o alerta quando for fechado
         />,
       );
@@ -68,7 +78,14 @@ export function AlertsWrapper({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-      <Stack position="fixed" bottom={16} right={16} zIndex={10} spacing={1}>
+      <Stack
+        position="fixed"
+        bottom={16}
+        right={16}
+        spacing={1}
+        // acima de diálogos e drawers, para os alertas não ficarem escondidos atrás do fundo do modal
+        sx={{ zIndex: (theme) => theme.zIndex.snackbar }}
+      >
         {renderAlertas()}
       </Stack>
     </AlertsContext.Provider>
@@ -82,21 +99,26 @@ export function useAlertsContext() {
    * Hook para adicionar um novo alerta no state.
    * @param {string} message Mensagem que será exibida pelo alerta.
    * @param {"success" | "info" | "warning" | "error"} type Tipo da mensagem.
-   * @param {number} closeTime: Tempo (em ms) para que o alerta seja fechado.
+   * @param {number} closeTime: Tempo (em segundos) para que o alerta seja fechado.
+   * @param {AlertaAction} action: Ação opcional exibida no alerta (ex.: "Desfazer").
    */
   function addAlerta(
     message: string,
     type: "success" | "info" | "warning" | "error",
     closeTime?: number,
+    action?: AlertaAction,
   ) {
     context.setAlertas((prevAlertas) => {
       const newAlerts = new Map(prevAlertas);
-      const id = new Date().getTime();
+      // Único mesmo para dois alertas no mesmo milissegundo
+      const id = Math.max(Date.now(), ultimoId + 1);
+      ultimoId = id;
       newAlerts.set(id, {
         id,
         message,
         type,
         closeTime,
+        action,
       });
       return newAlerts;
     });

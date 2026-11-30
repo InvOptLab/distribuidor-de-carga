@@ -45,7 +45,8 @@
     "react-katex": "^3.1.0",
     "recharts": "^3.10.1",
     "styled-components": "^6.1.19",
-    "xlsx": "^0.18.5"
+    "xlsx": "^0.18.5",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.9.5",

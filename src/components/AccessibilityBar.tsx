@@ -30,7 +30,9 @@ const AccessibilityBar: React.FC = () => {
         color: "#FFFFFF",
         py: 0.5,
         fontSize: "0.875rem",
-        zIndex: 2000,
+        // Fica no fluxo da página, sem precisar sobrepor nada. Com z-index alto ela cobria o topo de
+        // drawers e modais (MUI: drawer 1200, modal 1300) e a Navbar sticky (drawer + 1).
+        zIndex: 1,
         position: "relative",
       }}
     >

@@ -18,6 +18,7 @@ import {
   AccountBalance as AccountBalanceIcon,
   Assignment as AssignmentIcon,
   AccessTime as AccessTimeIcon,
+  Grade as GradeIcon,
 } from "@mui/icons-material";
 import type {
   Docente,
@@ -28,6 +29,7 @@ import type {
 import { forwardRef } from "react";
 import { useTranslations } from "next-intl";
 import { priorityRampColor } from "../theme/priorityRamp";
+import { formatEspelho } from "@/context/Global/utils";
 
 interface HoveredDocenteProps {
   docente: Docente;
@@ -264,6 +266,28 @@ const HoveredDocente = forwardRef<HTMLDivElement, HoveredDocenteProps>(
             </>
           )}
 
+          {/* Nota do docente */}
+          {docente.nota !== undefined && docente.nota !== null && (
+            <>
+              <Divider />
+              <Stack direction="row" spacing={1} alignItems="center">
+                <GradeIcon fontSize="small" color="action" />
+                <Box>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ fontWeight: 600, textTransform: "uppercase" }}
+                  >
+                    {t("grade")}
+                  </Typography>
+                  <Typography variant="body1" sx={{ fontWeight: 600 }}>
+                    {docente.nota}
+                  </Typography>
+                </Box>
+              </Stack>
+            </>
+          )}
+
           {/* Turmas com Formulários */}
           {formulariosRelacionados.length > 0 && (
             <>
@@ -318,7 +342,11 @@ const HoveredDocente = forwardRef<HTMLDivElement, HoveredDocenteProps>(
                                 sx={{ fontWeight: 500, lineHeight: 1.3 }}
                               >
                                 {disciplina
-                                  ? `${disciplina.codigo} - T${disciplina.turma}`
+                                  ? `${disciplina.codigo} - T${disciplina.turma}${
+                                      disciplina.espelho
+                                        ? ` / ${formatEspelho(disciplina.espelho)}`
+                                        : ""
+                                    }`
                                   : formulario.id_disciplina}
                               </Typography>
                               <Typography
